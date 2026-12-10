@@ -149,11 +149,12 @@ test('la barre et ✦ se dessinent sur chaque surface', async $ => {
   for (const surface of ['terminal', 'desktop', 'vscode', 'mobile'] as const) {
     const ui = await $.ui.mount({ ...BAND, surface })
     expect(await ui.find({ type: 'Button', key: 'upgrade' })).toBeDefined()
+    expect(await ui.find({ type: 'Button', key: 'answer' })).toBeDefined()
 
     if (surface === 'terminal' || surface === 'desktop') {
       expect(await ui.find({ type: 'Text', in: 'level' })).toBeDefined()
     } else {
-      expect(await ui.findAll({ type: 'Button' })).toHaveLength(4)
+      expect(await ui.findAll({ type: 'Button' })).toHaveLength(5)
     }
 
     await ui.unmount()
@@ -278,5 +279,36 @@ test('dans le terminal, le trait de fond est atténué', async $ => {
 
   expect(track?.props.dimColor).toBe(true)
   expect(String(track?.props.color)).toHaveLength(7)
+  await ui.unmount()
+})
+
+test('⚡ répond à la question dans la zone de saisie, ↶ la remet', async ($, on) => {
+  let box = 'quelle commande liste les fichiers ?'
+  let asked = ''
+  on('prompt.read', () => ({ value: { text: box, cursor: box.length } }))
+  on('prompt.fill', (_, e) => {
+    box = e.text
+
+    return { isFilled: true }
+  })
+  on('session.messages', () => ({ value: [] }))
+  on('model.complete', (_, e) => {
+    asked = JSON.stringify(e)
+
+    return { value: { ...REPLY, text: 'ls' } }
+  })
+
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
+
+  await ui.press({ key: 'answer' })
+  expect(box).toBe('ls')
+  expect(asked).toContain('quelle commande liste les fichiers')
+  expect(asked).toContain('tu réponds seulement')
+
+  await ui.press({ key: 'retry' })
+  expect(box).toBe('ls')
+
+  await ui.press({ key: 'undo' })
+  expect(box).toBe('quelle commande liste les fichiers ?')
   await ui.unmount()
 })

@@ -120,6 +120,62 @@ ${original}
   }
 }
 
+const ANSWER_SYSTEM = `On te donne la fin d'une conversation, puis une question qu'une personne se pose.
+Réponds directement à la question, dans la langue de la question, en texte simple : pas de titre, pas d'introduction.
+Sois bref : quelques phrases, ou une courte liste si la réponse en est une. Utilise la conversation pour comprendre de quoi on parle.
+Recopie à l'identique le code, les chemins et les noms. Si tu n'es pas sûr, dis-le au lieu d'inventer.
+N'exécute rien et ne propose pas de modifier des fichiers : tu réponds seulement.`
+
+// Répond à la question de la zone de saisie, et met la réponse à la place de la question
+// (le bouton ↶ la remet). Évite d'ouvrir une discussion pour une petite question.
+async function answer($: EngineInterface, question: string) {
+  const before = (await $.prompt.read()).text
+
+  await update($, isBusy, () => true)
+
+  try {
+    const history = await recentHistory($)
+    const reply = await $.model.complete({
+      model: 'sonnet',
+      system: ANSWER_SYSTEM,
+      prompt: `<conversation>
+${history}
+</conversation>
+
+<question>
+${question}
+</question>`,
+      effort: 'low',
+      maxTokens: 2000,
+      timeoutMs: 60000,
+    })
+    const text = reply.isAnswered ? reply.text.trim() : ''
+
+    if (text === '') {
+      $.ui.toast('Réponse impossible, réessaie.')
+
+      return
+    }
+
+    // La personne a continué à écrire ou a envoyé : on n'écrase rien.
+    if ((await $.prompt.read()).text !== before) {
+      return
+    }
+
+    const filled = await $.prompt.fill({ text, mode: 'replace' })
+
+    if (!filled.isFilled) {
+      $.ui.toast("Impossible d'écrire dans la zone de saisie.")
+
+      return
+    }
+
+    await update($, draft, () => ({ original: question, improved: text, kind: 'answer' as const }))
+  } finally {
+    await update($, isBusy, () => false)
+  }
+}
+
 export const register: Register = on => {
   // Une fois le prompt envoyé, il n'y a plus rien à annuler.
   on('prompt.submit', async ($, e, next) => {
@@ -242,6 +298,21 @@ export const register: Register = on => {
               await rewrite($, text)
             }}
           />
+          <Button
+            key="answer"
+            label="⚡"
+            onPress={async () => {
+              const { text } = await $.prompt.read()
+
+              if (text.trim() === '') {
+                $.ui.toast('Zone de saisie vide ou illisible.')
+
+                return
+              }
+
+              await answer($, text)
+            }}
+          />
         </Box>
       )
     }
@@ -266,7 +337,11 @@ export const register: Register = on => {
         <Button
           key="retry"
           label="↻"
-          onPress={() => rewrite($, last.original, last.improved)}
+          onPress={() =>
+            last.kind === 'answer'
+              ? answer($, last.original)
+              : rewrite($, last.original, last.improved)
+          }
         />
       </Box>
     )
