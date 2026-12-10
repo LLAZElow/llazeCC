@@ -300,7 +300,7 @@ export const register: Register = on => {
           />
           <Button
             key="answer"
-            label="⚡"
+            label="↯"
             onPress={async () => {
               const { text } = await $.prompt.read()
 

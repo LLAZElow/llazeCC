@@ -282,7 +282,7 @@ test('dans le terminal, le trait de fond est atténué', async $ => {
   await ui.unmount()
 })
 
-test('⚡ répond à la question dans la zone de saisie, ↶ la remet', async ($, on) => {
+test('↯ répond à la question dans la zone de saisie, ↶ la remet', async ($, on) => {
   let box = 'quelle commande liste les fichiers ?'
   let asked = ''
   on('prompt.read', () => ({ value: { text: box, cursor: box.length } }))
