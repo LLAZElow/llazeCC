@@ -3,7 +3,7 @@ import { expect, test } from 'claude-code/testing'
 const SCENES = ['grille', 'aurore','ocean', 'synthwave', 'foret', 'cosmos', 'sakura', 'perso']
 
 const PANNEAU = {
-  plugin: 'fond-ecran',
+  plugin: 'background',
   component: 'Pane',
   requestId: 'fonds',
   surface: 'desktop',
@@ -20,11 +20,11 @@ const PANNEAU = {
 test('chaque décor se dessine', async $ => {
   for (const scene of SCENES) {
     const ui = await $.ui.mount({
-      plugin: 'fond-ecran',
+      plugin: 'background',
       component: 'Backdrop',
       requestId: 'backdrop',
       surface: 'desktop',
-      props: { scene, plugin: 'fond-ecran', glass: false },
+      props: { scene, plugin: 'background', glass: false },
     })
     const image = await ui.find({ type: 'Svg' })
     expect(image !== undefined).toBe(true)
@@ -69,11 +69,11 @@ test('la grille suit le travail de Claude', async ($, on) => {
   on('turn.start', (_, e) => ({ turnId: e.turnId }))
   on('turn.complete', () => ({ text: '' }))
   const ui = await $.ui.mount({
-    plugin: 'fond-ecran',
+    plugin: 'background',
     component: 'Backdrop',
     requestId: 'backdrop',
     surface: 'desktop',
-    props: { scene: 'grille', plugin: 'fond-ecran', glass: false },
+    props: { scene: 'grille', plugin: 'background', glass: false },
   })
   const valeurs = async () => JSON.stringify((await ui.find({ type: 'Shader' }))?.props.values)
 

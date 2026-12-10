@@ -24,6 +24,6 @@ export type Activite = { travail: boolean; fin: boolean }
 
 declare module 'claude-code' {
   interface PluginState {
-    'fond-ecran': { prefs: Shaped<Prefs>; activite: Activite }
+    'background': { prefs: Shaped<Prefs>; activite: Activite }
   }
 }

@@ -1,15 +1,15 @@
 {
-  "name": "mes-mods",
+  "name": "llazeMods",
   "owner": { "name": "LLAZElow", "url": "https://github.com/LLAZElow" },
   "plugins": [
     {
-      "name": "prompt-boost",
-      "source": "./prompt-boost",
+      "name": "prompt-upgrader",
+      "source": "./prompt-upgrader",
       "description": "Améliore le prompt en cours depuis un bouton au-dessus de la zone de saisie."
     },
     {
-      "name": "fond-ecran",
-      "source": "./fond-ecran",
+      "name": "background",
+      "source": "./background",
       "description": "Fonds d'écran animés et personnalisables pour les conversations Claude."
     }
   ]

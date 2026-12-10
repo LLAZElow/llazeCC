@@ -16,9 +16,9 @@ const DEFAUT: Prefs = {
   perso: ['#7c3aed', '#06b6d4'],
 }
 
-const prefsAtom = atom({ plugin: 'fond-ecran', key: 'prefs' } as const, DEFAUT, { shape: 'prefs-1' })
+const prefsAtom = atom({ plugin: 'background', key: 'prefs' } as const, DEFAUT, { shape: 'prefs-1' })
 
-const activiteAtom = atom({ plugin: 'fond-ecran', key: 'activite' } as const, { travail: false, fin: false })
+const activiteAtom = atom({ plugin: 'background', key: 'activite' } as const, { travail: false, fin: false })
 
 const AIDE = [
   '/fond : ouvre le panneau de réglages',
@@ -39,7 +39,7 @@ async function appliquer($: EngineInterface, prefs: Prefs): Promise<void> {
   try {
     await $.theme.set(complet)
   } catch (erreur) {
-    $.ui.log(`fond-ecran : ${String(erreur)}`)
+    $.ui.log(`background : ${String(erreur)}`)
     const { sound: _son, style: _style, ...simple } = complet
     await $.theme.set(simple)
   }
@@ -126,7 +126,7 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'Backdrop' }, async ($, e, next) => {
-    if (e.props.plugin !== 'fond-ecran') return next(e)
+    if (e.props.plugin !== 'background') return next(e)
     if (e.surface !== 'desktop' && e.surface !== 'mobile') return next(e)
     const { Svg, Shader } = $.ui.resolve(e)
     const prefs = await read($, prefsAtom)

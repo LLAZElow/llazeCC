@@ -1,5 +1,5 @@
 {
-  "name": "prompt-boost",
+  "name": "prompt-upgrader",
   "version": "0.4.0",
   "author": { "name": "LLAZElow", "url": "https://github.com/LLAZElow" },
   "description": "Améliore le prompt en cours depuis un bouton au-dessus de la zone de saisie.",

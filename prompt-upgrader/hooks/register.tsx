@@ -6,11 +6,11 @@ import { colorAt, WIDTH } from './line'
 // Les points de la barre sont aux colonnes 0, 6 et 12.
 const DOT_STEP = (WIDTH - 1) / 2
 // Une adresse sans danger : elle ne s'ouvre que si l'appli ignore le clic du mod.
-const DOT_HREF = 'https://example.com/prompt-boost/niveau-'
+const DOT_HREF = 'https://example.com/prompt-upgrader/niveau-'
 
-const draft = atom({ plugin: 'prompt-boost', key: 'draft' } as const, null)
-const isBusy = atom({ plugin: 'prompt-boost', key: 'isBusy' } as const, false)
-const level = atom({ plugin: 'prompt-boost', key: 'level' } as const, 2)
+const draft = atom({ plugin: 'prompt-upgrader', key: 'draft' } as const, null)
+const isBusy = atom({ plugin: 'prompt-upgrader', key: 'isBusy' } as const, false)
+const level = atom({ plugin: 'prompt-upgrader', key: 'level' } as const, 2)
 
 const LEVELS = [1, 2, 3] as const
 

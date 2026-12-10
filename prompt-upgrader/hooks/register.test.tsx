@@ -3,7 +3,7 @@ import { expect, test } from 'claude-code/testing'
 import { colorAt } from './line'
 
 const BAND = {
-  plugin: 'prompt-boost',
+  plugin: 'prompt-upgrader',
   component: 'AbovePrompt',
   props: {
     hasSurvey: false,
@@ -186,7 +186,7 @@ test('sur desktop, un lien sur chaque point choisit le niveau', async ($, on) =>
 
   await ui.press({
     key: 'dot-link-3',
-    link: { href: 'https://example.com/prompt-boost/niveau-3' },
+    link: { href: 'https://example.com/prompt-upgrader/niveau-3' },
   })
   await ui.advance(2000)
   expect((await ui.find({ type: 'Box', key: 'knob', in: 'level' }))?.props.left).toBe(12)

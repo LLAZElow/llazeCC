@@ -6,8 +6,8 @@ Deux mods pour l'application Claude (onglet Code), à installer d'une seule plac
 
 | Mod | Ce qu'il fait |
 |---|---|
-| **fond-ecran** | Des fonds d'écran stylés pour les conversations : une grille lumineuse qui s'allume sous la souris, et sept autres décors animés. |
-| **prompt-boost** | Un bouton ✦ au-dessus de la zone de saisie qui réécrit ton brouillon avant l'envoi, avec un curseur à trois niveaux. |
+| **background** | Des fonds d'écran stylés pour les conversations : une grille lumineuse qui s'allume sous la souris, et sept autres décors animés. |
+| **prompt-upgrader** | Un bouton ✦ au-dessus de la zone de saisie qui réécrit ton brouillon avant l'envoi, avec un curseur à trois niveaux. |
 
 ## Installer
 
@@ -15,21 +15,21 @@ Il faut une version de Claude Code qui gère les mods.
 
 ```powershell
 claude plugin marketplace add LLAZElow/llazeCC
-claude plugin install fond-ecran@mes-mods
-claude plugin install prompt-boost@mes-mods
+claude plugin install background@llazeMods
+claude plugin install prompt-upgrader@llazeMods
 ```
 
-Si tu as reçu le dossier en zip, donne son chemin à la place : `claude plugin marketplace add C:\chemin\vers\llaze-mods`.
+Si tu as reçu le dossier en zip, donne son chemin à la place : `claude plugin marketplace add C:\chemin\vers\llazeCC`.
 
 Ferme ensuite complètement l'application et rouvre-la. Pour mettre à jour plus tard :
 
 ```powershell
-claude plugin marketplace update mes-mods
-claude plugin update fond-ecran@mes-mods
-claude plugin update prompt-boost@mes-mods
+claude plugin marketplace update llazeMods
+claude plugin update background@llazeMods
+claude plugin update prompt-upgrader@llazeMods
 ```
 
-## fond-ecran
+## background
 
 Huit décors : Grille lumineuse, Aurore boréale, Océan profond, Synthwave, Forêt aux lucioles, Cosmos, Sakura, et Perso (avec tes deux couleurs). Chaque décor règle aussi la palette, le verre dépoli, les bulles de messages et une ambiance sonore.
 
@@ -44,7 +44,7 @@ Commandes, dans une discussion :
 - `/fond recharger` : repose le fond tout de suite
 - `/fond off` : retire le fond
 
-## prompt-boost
+## prompt-upgrader
 
 Écris ton prompt, puis clique sur ✦ : il est réécrit dans la zone de saisie, à la première personne et dans ta langue. Le curseur à trois crans choisit le niveau :
 
@@ -64,4 +64,4 @@ La réécriture utilise le modèle Sonnet avec l'abonnement de la personne qui l
 
 ## Licence
 
-MIT, voir `LICENSE`. Le fichier `fond-ecran/hooks/make-colors.js` est l'outil de palette fourni par Claude Code pour les mods : il n'est pas couvert par cette licence.
+MIT, voir `LICENSE`. Le fichier `background/hooks/make-colors.js` est l'outil de palette fourni par Claude Code pour les mods : il n'est pas couvert par cette licence.
