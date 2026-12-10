@@ -1,0 +1,7 @@
+{
+  "name": "fond-ecran",
+  "version": "0.6.0",
+  "author": { "name": "LLAZElow", "url": "https://github.com/LLAZElow" },
+  "description": "Fonds d'écran animés et personnalisables pour les conversations Claude",
+  "types": "./types/index.d.ts"
+}
